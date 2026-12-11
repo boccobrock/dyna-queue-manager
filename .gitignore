@@ -1,0 +1,38 @@
+# Cargo build artifacts
+target/
+target/**/*
+
+# AWS Emulator
+.aws-emulator/
+.aws/
+.emulator/
+*.env
+ca.pem
+emulator_credentials
+
+# Rust IDE files
+.vscode/
+.idea/
+*.rs.bak
+
+# Generated files
+*.pem
+*.crt
+*.key
+
+# OpenTofu / Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+infra/modules/*/.terraform.lock.hcl

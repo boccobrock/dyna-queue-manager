@@ -1,0 +1,7 @@
+target/
+.git/
+infra/
+queue-tester/
+*.pem
+*.env
+.aws-emulator/

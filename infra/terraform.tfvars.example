@@ -1,0 +1,38 @@
+# Example OpenTofu configuration for dyna-queue-manager.
+# Copy to terraform.tfvars (gitignored) and customize as needed.
+
+# Cloud targets (enable one or both)
+enable_aws = true
+enable_gcp = false
+
+# Shared naming & metadata
+project_name = "dyna-queue-manager"
+environment  = "dev"
+common_tags = {
+  Owner = "platform"
+}
+
+# Container & application runtime
+app_port        = 3000
+image_tag       = "latest"
+container_image = "" # Optional override; defaults to provisioned ECR / Artifact Registry repo
+
+# AWS SQS runtime configuration (shared by AWS and GCP deployments)
+aws_region       = "us-east-1"
+aws_endpoint_url = "" # Optional custom SQS endpoint (e.g., http://sqs.local:9297)
+
+# AWS ECS Fargate options
+aws_create_vpc          = true
+aws_desired_count       = 1
+aws_task_cpu            = 256
+aws_task_memory         = 512
+aws_allowed_cidr_blocks = ["0.0.0.0/0"]
+
+# GCP Cloud Run options (used when enable_gcp = true)
+gcp_project_id               = "your-gcp-project-id"
+gcp_region                   = "us-central1"
+gcp_enable_unauthenticated   = false
+gcp_min_instances            = 0
+gcp_max_instances            = 3
+gcp_aws_access_key_secret_id = "" # Optional Secret Manager secret ID for AWS_ACCESS_KEY_ID
+gcp_aws_secret_key_secret_id = "" # Optional Secret Manager secret ID for AWS_SECRET_ACCESS_KEY
